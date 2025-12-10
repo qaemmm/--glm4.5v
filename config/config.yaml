@@ -1,0 +1,39 @@
+# AutoCleaner 配置文件
+
+glm:
+  api_key: "eb1412ff9fbe4e09aeef55c8fff2a6c7.lUo0G7izpBZdX5Jr"
+  api_url: "https://open.bigmodel.cn/api/paas/v4/"
+  model: "glm-4.5v"
+  timeout: 30
+  max_retries: 2
+
+sam:
+  model_type: "mobile_sam"   # mobile_sam / sam_vit_h
+  checkpoint: "models/mobile_sam.pt"
+  device: "cuda"
+
+inpaint:
+  device: "cuda"
+  dilate_pixels: 5
+  dilate_iterations: 3
+
+matting:
+  model: "birefnet-general"
+
+output:
+  size: 1600
+  fill_ratio: 0.82
+  bg_color: [255, 255, 255]
+  jpeg_quality: 95
+  folder: "output"
+
+dedup:
+  enabled: false
+  threshold: 5
+
+preprocess:
+  max_dimension: 2500
+
+logging:
+  level: "INFO"
+  file: "logs/autocleaner.log"
