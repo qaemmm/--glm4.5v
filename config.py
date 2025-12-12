@@ -41,6 +41,14 @@ class Config:
     def logging(self) -> Dict[str, Any]:
         return self.raw.get("logging", {})
 
+    @property
+    def debug(self) -> Dict[str, Any]:
+        return self.raw.get("debug", {})
+
+    @property
+    def detection(self) -> Dict[str, Any]:
+        return self.raw.get("detection", {})
+
     @classmethod
     def load(cls, path: str | Path) -> "Config":
         cfg_path = Path(path)

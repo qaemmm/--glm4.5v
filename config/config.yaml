@@ -13,12 +13,17 @@ sam:
   device: "cuda"
 
 inpaint:
+  engine: "sd"  # lama | sd
   device: "cuda"
-  dilate_pixels: 5
+  dilate_pixels: 6
   dilate_iterations: 3
-
-matting:
-  model: "birefnet-general"
+  sd:
+    model_id: "runwayml/stable-diffusion-inpainting"
+    precision: "fp16"
+    steps: 20
+    guidance_scale: 7.5
+    crop_size: 512
+    auto_unload: true
 
 output:
   size: 1600
@@ -37,3 +42,33 @@ preprocess:
 logging:
   level: "INFO"
   file: "logs/autocleaner.log"
+
+detection:
+  center_box:
+    enabled: false
+    ratio: 0.6
+  enhance_morph:
+    dilate_kernel: 5
+    iterations: 2
+  aggressive_dilate:
+    enabled: true
+    box_limit: 1
+    pixels: 12
+  dog:
+    enabled: false
+    thresh: 28
+    kernel: 3
+    min_area_ratio: 0.001
+    invert: true
+
+debug:
+  detect_dump:
+    enabled: true
+    folder: "output/debug"
+
+matting:
+  model: "birefnet-general"
+  remove_small_islands:
+    enabled: true
+    min_ratio: 0.05
+    keep_largest_only: true

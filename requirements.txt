@@ -12,3 +12,5 @@ imagehash>=4.3.0
 tkinterdnd2>=0.3.0
 pyyaml>=6.0.0
 loguru>=0.7.0
+diffusers>=0.24.0
+accelerate>=0.21.0
